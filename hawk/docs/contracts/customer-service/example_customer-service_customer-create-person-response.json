@@ -1,0 +1,155 @@
+{
+  "requestContext": {
+    "requestId": "req-customer-create-person-001",
+    "correlationId": "corr-customer-create-person-001",
+    "servedAt": "2026-04-22T22:45:00Z"
+  },
+  "summary": {
+    "received": 1,
+    "created": 1,
+    "failed": 0
+  },
+  "results": [
+    {
+      "clientReferenceId": "client-customer-person-001",
+      "status": "CREATED",
+      "customer": {
+        "customerId": "cust-0101",
+        "customerCode": "CUST-0101",
+        "companyId": "company-hawk-001",
+        "customerType": "PERSON",
+        "status": "ACTIVE",
+        "anonymizationStatus": "NOT_ANONYMIZED",
+        "displayName": "Ana Maria Torres",
+        "preferredName": "Ana",
+        "source": "POS",
+        "createdFromChannel": "POS",
+        "personProfile": {
+          "firstName": "Ana Maria",
+          "middleName": null,
+          "lastName": "Torres",
+          "secondLastName": "Gomez",
+          "dateOfBirth": null,
+          "gender": null
+        },
+        "businessProfile": null,
+        "contact": {
+          "primaryPhoneId": "phone-0101-01",
+          "primaryEmailId": "email-0101-01",
+          "phones": [
+            {
+              "phoneId": "phone-0101-01",
+              "type": "MOBILE",
+              "number": "+57 320 555 0101",
+              "isPrimary": true,
+              "isWhatsAppEnabled": true
+            }
+          ],
+          "emails": [
+            {
+              "emailId": "email-0101-01",
+              "type": "PERSONAL",
+              "address": "ana.torres@example.com",
+              "isPrimary": true
+            }
+          ],
+          "preferredContactChannel": "WHATSAPP",
+          "preferredLanguage": "es-CO"
+        },
+        "documents": [
+          {
+            "documentId": "doc-0101-01",
+            "type": "CC",
+            "number": "1020304050",
+            "country": "CO",
+            "isPrimary": true
+          }
+        ],
+        "billingProfile": {
+          "documentType": "CC",
+          "invoiceRequired": true,
+          "legalName": "Ana Maria Torres",
+          "taxId": "1020304050",
+          "taxRegime": "SIMPLIFIED",
+          "billingEmail": "ana.torres@example.com",
+          "electronicInvoiceEmail": "ana.facturacion@example.com"
+        },
+        "addresses": [
+          {
+            "addressId": "addr-0101-01",
+            "label": "Home",
+            "type": "HOME",
+            "usage": [
+              "HOME",
+              "BILLING"
+            ],
+            "line1": "Calle 100 #10-20",
+            "line2": "Apto 402",
+            "city": "Bogota",
+            "state": "Cundinamarca",
+            "country": "CO",
+            "postalCode": "110111",
+            "instructions": "Porteria, apartamento 402.",
+            "isPrimary": true,
+            "isBillingDefault": true
+          }
+        ],
+        "operational": {
+          "isTaxProfileComplete": true,
+          "isContactable": true
+        },
+        "classification": {
+          "tags": [
+            "vip",
+            "retail"
+          ],
+          "customerGroup": "RETAIL",
+          "creditStatus": "NOT_APPLICABLE"
+        },
+        "preferences": {
+          "invoiceDeliveryMethod": "EMAIL",
+          "receiptDeliveryMethod": "WHATSAPP",
+          "marketingOptIn": false,
+          "allowWhatsAppNotifications": true,
+          "doNotCall": false,
+          "doNotEmail": false,
+          "doNotWhatsApp": false,
+          "preferredContactTimeWindow": {
+            "start": "14:00",
+            "end": "18:00",
+            "timeZone": "America/Bogota"
+          }
+        },
+        "consents": {
+          "privacyAcceptedAt": "2026-04-22T22:44:58Z",
+          "marketingOptInAt": null,
+          "marketingOptOutAt": "2026-04-22T22:44:58Z"
+        },
+        "notes": {
+          "internalNote": "Prefers afternoon contact windows."
+        },
+        "governance": {
+          "statusReason": "CUSTOMER_ACTIVE_STANDARD",
+          "anonymizationReason": null,
+          "duplicateOfCustomerId": null,
+          "mergedIntoCustomerId": null,
+          "version": 1,
+          "lastReviewedAt": null,
+          "createdByUserId": "user-001",
+          "lastUpdatedByUserId": "user-001"
+        },
+        "lifecycle": {
+          "createdAt": "2026-04-22T22:44:58Z",
+          "updatedAt": "2026-04-22T22:44:58Z",
+          "deactivatedAt": null,
+          "anonymizedAt": null
+        },
+        "auditSummary": {
+          "createdByUserId": "user-001",
+          "updatedByUserId": "user-001",
+          "lastUpdatedFromDeviceId": "device-pos-001"
+        }
+      }
+    }
+  ]
+}

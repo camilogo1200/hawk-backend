@@ -1,0 +1,17 @@
+{
+  "surface": "pos",
+  "method": "GET",
+  "queryParams": {
+    "limit": 20,
+    "cursor": null,
+    "status": "ACTIVE"
+  },
+  "headers": {
+    "X-Request-Id": "req-customer-list-001",
+    "X-Correlation-Id": "corr-customer-list-001"
+  },
+  "notes": {
+    "description": "Retrieve all customers for the authenticated company in pages of 20 rows.",
+    "companyIdSource": "derived from verified claims at the Gateway, not from client-supplied request fields"
+  }
+}

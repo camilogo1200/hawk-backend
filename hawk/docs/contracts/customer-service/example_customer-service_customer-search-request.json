@@ -1,0 +1,18 @@
+{
+  "surface": "pos",
+  "method": "GET",
+  "queryParams": {
+    "query": "ana",
+    "limit": 20,
+    "cursor": null,
+    "status": "ACTIVE",
+    "customerType": "PERSON"
+  },
+  "headers": {
+    "X-Request-Id": "req-a91b2201",
+    "X-Correlation-Id": "corr-pos-search-001"
+  },
+  "notes": {
+    "companyIdSource": "derived from verified claims at the Gateway, not from client-supplied request fields"
+  }
+}

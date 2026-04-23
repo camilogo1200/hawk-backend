@@ -1,0 +1,344 @@
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  networks:
+    - backend
+
+x-postgres-db: &postgres-db
+  <<: *service-defaults
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+    start_period: 10s
+
+services:
+  keycloak:
+    <<: *service-defaults
+    image: ${KEYCLOAK_IMAGE}
+    networks:
+      - backend
+      - keycloak
+    volumes:
+      - keycloak-data-store:/opt/keycloak/data
+      - ../keycloak/import:/opt/keycloak/data/import:ro
+    ports:
+      - "0.0.0.0:${KEYCLOAK_HTTP_PORT}:8080"
+      - "127.0.0.1:${KEYCLOAK_HTTP_MANAGEMENT_PORT}:9000"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_DB: postgres
+      KC_DB_URL_DATABASE: ${KEYCLOAK_DB_NAME}
+      KC_DB_URL_HOST: keycloak-postgres-db
+      KC_DB_USERNAME: ${KEYCLOAK_DB_USER}
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+    command:
+      - start-dev
+      - --import-realm
+    depends_on:
+      keycloak-postgres-db:
+        condition: service_healthy
+
+  rabbitmq:
+    <<: *service-defaults
+    image: ${RABBITMQ_IMAGE}
+    ports:
+      - "127.0.0.1:${RABBITMQ_AMQP_PORT}:5672"
+      - "127.0.0.1:${RABBITMQ_MANAGEMENT_PORT}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - rabbitmq-data-store:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    <<: *service-defaults
+    image: ${REDIS_IMAGE}
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:${REDIS_PORT}:6379"
+    volumes:
+      - redis-data-store:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD} ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  mailpit:
+    <<: *service-defaults
+    image: ${MAILPIT_IMAGE}
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_PORT}:1025"
+      - "127.0.0.1:${MAILPIT_HTTP_PORT}:8025"
+
+  keycloak-postgres-db:
+    <<: *postgres-db
+    image: ${KEYCLOAK_DB_IMAGE}
+    networks:
+      - backend
+      - keycloak
+    volumes:
+      - keycloak-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${KEYCLOAK_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${KEYCLOAK_DB_NAME}
+      POSTGRES_USER: ${KEYCLOAK_DB_USER}
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+
+  organization-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - organization-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${ORGANIZATION_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${ORGANIZATION_DB_NAME}
+      POSTGRES_USER: ${ORGANIZATION_DB_USER}
+      POSTGRES_PASSWORD: ${ORGANIZATION_DB_PASSWORD}
+
+  staff-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - staff-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${STAFF_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${STAFF_DB_NAME}
+      POSTGRES_USER: ${STAFF_DB_USER}
+      POSTGRES_PASSWORD: ${STAFF_DB_PASSWORD}
+
+  device-registry-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - device-registry-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${DEVICE_REGISTRY_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${DEVICE_REGISTRY_DB_NAME}
+      POSTGRES_USER: ${DEVICE_REGISTRY_DB_USER}
+      POSTGRES_PASSWORD: ${DEVICE_REGISTRY_DB_PASSWORD}
+
+  notifications-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - notifications-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${NOTIFICATIONS_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${NOTIFICATIONS_DB_NAME}
+      POSTGRES_USER: ${NOTIFICATIONS_DB_USER}
+      POSTGRES_PASSWORD: ${NOTIFICATIONS_DB_PASSWORD}
+
+  customer-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - customer-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${CUSTOMER_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${CUSTOMER_DB_NAME}
+      POSTGRES_USER: ${CUSTOMER_DB_USER}
+      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD}
+
+  sales-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - sales-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${SALES_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${SALES_DB_NAME}
+      POSTGRES_USER: ${SALES_DB_USER}
+      POSTGRES_PASSWORD: ${SALES_DB_PASSWORD}
+
+  payments-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - payments-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${PAYMENTS_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${PAYMENTS_DB_NAME}
+      POSTGRES_USER: ${PAYMENTS_DB_USER}
+      POSTGRES_PASSWORD: ${PAYMENTS_DB_PASSWORD}
+
+  cash-management-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - cash-management-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${CASH_MANAGEMENT_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${CASH_MANAGEMENT_DB_NAME}
+      POSTGRES_USER: ${CASH_MANAGEMENT_DB_USER}
+      POSTGRES_PASSWORD: ${CASH_MANAGEMENT_DB_PASSWORD}
+
+  ledger-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - ledger-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${LEDGER_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${LEDGER_DB_NAME}
+      POSTGRES_USER: ${LEDGER_DB_USER}
+      POSTGRES_PASSWORD: ${LEDGER_DB_PASSWORD}
+
+  finance-governance-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - finance-governance-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${FINANCE_GOVERNANCE_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${FINANCE_GOVERNANCE_DB_NAME}
+      POSTGRES_USER: ${FINANCE_GOVERNANCE_DB_USER}
+      POSTGRES_PASSWORD: ${FINANCE_GOVERNANCE_DB_PASSWORD}
+
+  orders-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - orders-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${ORDERS_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${ORDERS_DB_NAME}
+      POSTGRES_USER: ${ORDERS_DB_USER}
+      POSTGRES_PASSWORD: ${ORDERS_DB_PASSWORD}
+
+  delivery-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - delivery-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${DELIVERY_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${DELIVERY_DB_NAME}
+      POSTGRES_USER: ${DELIVERY_DB_USER}
+      POSTGRES_PASSWORD: ${DELIVERY_DB_PASSWORD}
+
+  manufacturing-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - manufacturing-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${MANUFACTURING_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${MANUFACTURING_DB_NAME}
+      POSTGRES_USER: ${MANUFACTURING_DB_USER}
+      POSTGRES_PASSWORD: ${MANUFACTURING_DB_PASSWORD}
+
+  assets-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - assets-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${ASSETS_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${ASSETS_DB_NAME}
+      POSTGRES_USER: ${ASSETS_DB_USER}
+      POSTGRES_PASSWORD: ${ASSETS_DB_PASSWORD}
+
+  product-catalog-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - product-catalog-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${PRODUCT_CATALOG_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${PRODUCT_CATALOG_DB_NAME}
+      POSTGRES_USER: ${PRODUCT_CATALOG_DB_USER}
+      POSTGRES_PASSWORD: ${PRODUCT_CATALOG_DB_PASSWORD}
+
+  analytics-db:
+    <<: *postgres-db
+    image: ${SERVICE_DB_IMAGE}
+    volumes:
+      - analytics-db-data-store:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${ANALYTICS_DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${ANALYTICS_DB_NAME}
+      POSTGRES_USER: ${ANALYTICS_DB_USER}
+      POSTGRES_PASSWORD: ${ANALYTICS_DB_PASSWORD}
+
+volumes:
+  keycloak-data-store:
+    name: ${KEYCLOAK_VOLUME}
+  keycloak-db-data-store:
+    name: ${KEYCLOAK_DB_VOLUME}
+  rabbitmq-data-store:
+    name: ${RABBITMQ_VOLUME}
+  redis-data-store:
+    name: ${REDIS_VOLUME}
+  organization-db-data-store:
+    name: ${ORGANIZATION_DB_VOLUME}
+  staff-db-data-store:
+    name: ${STAFF_DB_VOLUME}
+  device-registry-db-data-store:
+    name: ${DEVICE_REGISTRY_DB_VOLUME}
+  notifications-db-data-store:
+    name: ${NOTIFICATIONS_DB_VOLUME}
+  customer-db-data-store:
+    name: ${CUSTOMER_DB_VOLUME}
+  sales-db-data-store:
+    name: ${SALES_DB_VOLUME}
+  payments-db-data-store:
+    name: ${PAYMENTS_DB_VOLUME}
+  cash-management-db-data-store:
+    name: ${CASH_MANAGEMENT_DB_VOLUME}
+  ledger-db-data-store:
+    name: ${LEDGER_DB_VOLUME}
+  finance-governance-db-data-store:
+    name: ${FINANCE_GOVERNANCE_DB_VOLUME}
+  orders-db-data-store:
+    name: ${ORDERS_DB_VOLUME}
+  delivery-db-data-store:
+    name: ${DELIVERY_DB_VOLUME}
+  manufacturing-db-data-store:
+    name: ${MANUFACTURING_DB_VOLUME}
+  assets-db-data-store:
+    name: ${ASSETS_DB_VOLUME}
+  product-catalog-db-data-store:
+    name: ${PRODUCT_CATALOG_DB_VOLUME}
+  analytics-db-data-store:
+    name: ${ANALYTICS_DB_VOLUME}
+
+networks:
+  backend:
+    driver: bridge
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"
+  keycloak: {}

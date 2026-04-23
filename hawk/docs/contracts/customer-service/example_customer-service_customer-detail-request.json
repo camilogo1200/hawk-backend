@@ -1,0 +1,26 @@
+{
+  "surface": "admin",
+  "method": "GET",
+  "pathParams": {
+    "customerId": "cust-0001"
+  },
+  "queryParams": {
+    "include": [
+      "addresses",
+      "billing",
+      "operational",
+      "business",
+      "governance",
+      "audit",
+      "consents",
+      "notes"
+    ]
+  },
+  "headers": {
+    "X-Request-Id": "req-8c31a8f0",
+    "X-Correlation-Id": "corr-onboarding-001"
+  },
+  "notes": {
+    "companyIdSource": "derived from verified claims at the Gateway, not from client-supplied request fields"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "surface": "admin",
+  "method": "POST",
+  "headers": {
+    "X-Request-Id": "req-customer-create-business-001",
+    "X-Correlation-Id": "corr-customer-create-business-001",
+    "Idempotency-Key": "idem-customer-create-business-001"
+  },
+  "body": {
+    "customers": [
+      {
+        "clientReferenceId": "client-customer-business-001",
+        "customerType": "BUSINESS",
+        "displayName": "Distribuciones Norte SAS",
+        "preferredName": "Distribuciones Norte",
+        "personProfile": null,
+        "businessProfile": {
+          "legalName": "Distribuciones Norte SAS",
+          "tradeName": "Distribuciones Norte",
+          "taxId": "900123456-7",
+          "industry": "WHOLESALE_DISTRIBUTION",
+          "contactPersons": [
+            {
+              "fullName": "Maria Fernanda Rios",
+              "role": "PURCHASING_MANAGER",
+              "phone": "+57 601 555 9900",
+              "email": "compras@distribucionesnorte.co",
+              "isPrimary": true
+            },
+            {
+              "fullName": "Jorge Londono",
+              "role": "ACCOUNTING",
+              "phone": "+57 601 555 9910",
+              "email": "facturacion@distribucionesnorte.co",
+              "isPrimary": false
+            }
+          ]
+        },
+        "contact": {
+          "phones": [
+            {
+              "type": "WORK",
+              "number": "+57 601 555 9900",
+              "isPrimary": true,
+              "isWhatsAppEnabled": false
+            },
+            {
+              "type": "WORK",
+              "number": "+57 601 555 9910",
+              "isPrimary": false,
+              "isWhatsAppEnabled": false
+            }
+          ],
+          "emails": [
+            {
+              "type": "WORK",
+              "address": "compras@distribucionesnorte.co",
+              "isPrimary": true
+            },
+            {
+              "type": "WORK",
+              "address": "facturacion@distribucionesnorte.co",
+              "isPrimary": false
+            }
+          ],
+          "preferredContactChannel": "EMAIL",
+          "preferredLanguage": "es-CO"
+        },
+        "documents": [
+          {
+            "type": "NIT",
+            "number": "900123456-7",
+            "country": "CO",
+            "isPrimary": true
+          }
+        ],
+        "billingProfile": {
+          "documentType": "NIT",
+          "invoiceRequired": true,
+          "legalName": "Distribuciones Norte SAS",
+          "taxId": "900123456-7",
+          "taxRegime": "COMMON",
+          "billingEmail": "facturacion@distribucionesnorte.co",
+          "electronicInvoiceEmail": "facturacion@distribucionesnorte.co"
+        },
+        "addresses": [
+          {
+            "label": "Head Office",
+            "type": "WORK",
+            "usage": [
+              "BILLING",
+              "SHIPPING"
+            ],
+            "line1": "Carrera 45 #120-15",
+            "line2": "Bodega 8",
+            "city": "Bogota",
+            "state": "Cundinamarca",
+            "country": "CO",
+            "postalCode": "110221",
+            "instructions": "Ingreso por porteria de carga.",
+            "isPrimary": true,
+            "isBillingDefault": true
+          },
+          {
+            "label": "Branch Medellin",
+            "type": "WORK",
+            "usage": [
+              "SHIPPING"
+            ],
+            "line1": "Calle 10 #43A-20",
+            "line2": "Piso 2",
+            "city": "Medellin",
+            "state": "Antioquia",
+            "country": "CO",
+            "postalCode": "050021",
+            "instructions": "Recibir mercancia de lunes a viernes.",
+            "isPrimary": false,
+            "isBillingDefault": false
+          }
+        ],
+        "classification": {
+          "tags": [
+            "wholesale",
+            "priority-account"
+          ],
+          "customerGroup": "WHOLESALE"
+        },
+        "preferences": {
+          "invoiceDeliveryMethod": "EMAIL",
+          "receiptDeliveryMethod": "EMAIL",
+          "marketingOptIn": true,
+          "allowWhatsAppNotifications": false,
+          "doNotCall": false,
+          "doNotEmail": false,
+          "doNotWhatsApp": true,
+          "preferredContactTimeWindow": {
+            "start": "08:00",
+            "end": "17:00",
+            "timeZone": "America/Bogota"
+          }
+        },
+        "consents": {
+          "privacyAccepted": true,
+          "marketingOptIn": true
+        },
+        "notes": {
+          "internalNote": "Corporate account with centralized billing."
+        }
+      }
+    ],
+    "options": {
+      "continueOnError": false,
+      "validateOnly": false
+    }
+  },
+  "notes": {
+    "description": "Create a business customer from the Admin surface.",
+    "companyIdSource": "derived from verified claims at the Gateway, not from client-supplied request fields",
+    "actorContextSource": "derived from verified JWT, device session, and trusted Gateway headers",
+    "itemCorrelationField": "body.customers[].clientReferenceId",
+    "serverManagedFieldsExcluded": [
+      "customerId",
+      "customerCode",
+      "companyId",
+      "status",
+      "anonymizationStatus",
+      "governance",
+      "lifecycle",
+      "auditSummary"
+    ]
+  }
+}

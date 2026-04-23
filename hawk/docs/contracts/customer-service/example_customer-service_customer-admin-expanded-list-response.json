@@ -1,0 +1,178 @@
+{
+  "requestContext": {
+    "requestId": "req-customer-admin-list-001",
+    "correlationId": "corr-customer-admin-list-001",
+    "servedAt": "2026-04-22T21:45:00Z"
+  },
+  "data": [
+    {
+      "customerId": "cust-0001",
+      "customerCode": "CUST-0001",
+      "companyId": "company-hawk-001",
+      "customerType": "PERSON",
+      "status": "ACTIVE",
+      "displayName": "Ana Maria Torres",
+      "source": "POS",
+      "contact": {
+        "phones": [
+          {
+            "phoneId": "phone-001",
+            "type": "MOBILE",
+            "number": "+57 320 555 0101",
+            "isPrimary": true,
+            "isWhatsAppEnabled": true
+          },
+          {
+            "phoneId": "phone-002",
+            "type": "WORK",
+            "number": "+57 601 555 0101",
+            "isPrimary": false,
+            "isWhatsAppEnabled": false
+          }
+        ],
+        "emails": [
+          {
+            "emailId": "email-001",
+            "type": "PERSONAL",
+            "address": "ana.torres@example.com",
+            "isPrimary": true
+          },
+          {
+            "emailId": "email-002",
+            "type": "WORK",
+            "address": "ana.t@hawkbusiness.co",
+            "isPrimary": false
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "addressId": "addr-001",
+          "label": "Home",
+          "type": "HOME",
+          "line1": "Calle 100 #10-20",
+          "line2": "Apto 402",
+          "city": "Bogota",
+          "state": "Cundinamarca",
+          "country": "CO",
+          "postalCode": "110111",
+          "isPrimary": true
+        },
+        {
+          "addressId": "addr-002",
+          "label": "Office",
+          "type": "WORK",
+          "line1": "Carrera 15 #93-60",
+          "line2": "Oficina 301",
+          "city": "Bogota",
+          "state": "Cundinamarca",
+          "country": "CO",
+          "postalCode": "110221",
+          "isPrimary": false
+        }
+      ],
+      "classificationSummary": {
+        "customerGroup": "RETAIL"
+      }
+    },
+    {
+      "customerId": "cust-0002",
+      "customerCode": "CUST-0002",
+      "companyId": "company-hawk-001",
+      "customerType": "BUSINESS",
+      "status": "ACTIVE",
+      "displayName": "Distribuciones Norte SAS",
+      "source": "ADMIN",
+      "contact": {
+        "phones": [
+          {
+            "phoneId": "phone-101",
+            "type": "WORK",
+            "number": "+57 601 555 9900",
+            "isPrimary": true,
+            "isWhatsAppEnabled": false
+          },
+          {
+            "phoneId": "phone-102",
+            "type": "WORK",
+            "number": "+57 601 555 9910",
+            "isPrimary": false,
+            "isWhatsAppEnabled": false
+          }
+        ],
+        "emails": [
+          {
+            "emailId": "email-101",
+            "type": "WORK",
+            "address": "compras@distribucionesnorte.co",
+            "isPrimary": true
+          },
+          {
+            "emailId": "email-102",
+            "type": "WORK",
+            "address": "facturacion@distribucionesnorte.co",
+            "isPrimary": false
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "addressId": "addr-101",
+          "label": "Head Office",
+          "type": "WORK",
+          "line1": "Carrera 45 #120-15",
+          "line2": "Bodega 8",
+          "city": "Bogota",
+          "state": "Cundinamarca",
+          "country": "CO",
+          "postalCode": "110221",
+          "isPrimary": true
+        },
+        {
+          "addressId": "addr-102",
+          "label": "Branch Medellin",
+          "type": "WORK",
+          "line1": "Calle 10 #43A-20",
+          "line2": "Piso 2",
+          "city": "Medellin",
+          "state": "Antioquia",
+          "country": "CO",
+          "postalCode": "050021",
+          "isPrimary": false
+        }
+      ],
+      "businessProfile": {
+        "legalName": "Distribuciones Norte SAS",
+        "tradeName": "Distribuciones Norte",
+        "taxId": "900123456-7",
+        "industry": "WHOLESALE_DISTRIBUTION",
+        "contactPersons": [
+          {
+            "contactPersonId": "cp-001",
+            "fullName": "Maria Fernanda Rios",
+            "role": "PURCHASING_MANAGER",
+            "phone": "+57 601 555 9900",
+            "email": "compras@distribucionesnorte.co",
+            "isPrimary": true
+          },
+          {
+            "contactPersonId": "cp-002",
+            "fullName": "Jorge Londono",
+            "role": "ACCOUNTING",
+            "phone": "+57 601 555 9910",
+            "email": "facturacion@distribucionesnorte.co",
+            "isPrimary": false
+          }
+        ]
+      },
+      "classificationSummary": {
+        "customerGroup": "WHOLESALE"
+      }
+    }
+  ],
+  "page": {
+    "limit": 20,
+    "count": 2,
+    "nextCursor": "cursor-customer-admin-expanded-page-002"
+  }
+}

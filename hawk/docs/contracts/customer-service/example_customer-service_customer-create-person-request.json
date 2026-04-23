@@ -1,0 +1,131 @@
+{
+  "surface": "pos",
+  "method": "POST",
+  "headers": {
+    "X-Request-Id": "req-customer-create-person-001",
+    "X-Correlation-Id": "corr-customer-create-person-001",
+    "Idempotency-Key": "idem-customer-create-person-001"
+  },
+  "body": {
+    "customers": [
+      {
+        "clientReferenceId": "client-customer-person-001",
+        "customerType": "PERSON",
+        "displayName": "Ana Maria Torres",
+        "preferredName": "Ana",
+        "personProfile": {
+          "firstName": "Ana Maria",
+          "middleName": null,
+          "lastName": "Torres",
+          "secondLastName": "Gomez",
+          "dateOfBirth": null,
+          "gender": null
+        },
+        "businessProfile": null,
+        "contact": {
+          "phones": [
+            {
+              "type": "MOBILE",
+              "number": "+57 320 555 0101",
+              "isPrimary": true,
+              "isWhatsAppEnabled": true
+            }
+          ],
+          "emails": [
+            {
+              "type": "PERSONAL",
+              "address": "ana.torres@example.com",
+              "isPrimary": true
+            }
+          ],
+          "preferredContactChannel": "WHATSAPP",
+          "preferredLanguage": "es-CO"
+        },
+        "documents": [
+          {
+            "type": "CC",
+            "number": "1020304050",
+            "country": "CO",
+            "isPrimary": true
+          }
+        ],
+        "billingProfile": {
+          "documentType": "CC",
+          "invoiceRequired": true,
+          "legalName": "Ana Maria Torres",
+          "taxId": "1020304050",
+          "taxRegime": "SIMPLIFIED",
+          "billingEmail": "ana.torres@example.com",
+          "electronicInvoiceEmail": "ana.facturacion@example.com"
+        },
+        "addresses": [
+          {
+            "label": "Home",
+            "type": "HOME",
+            "usage": [
+              "HOME",
+              "BILLING"
+            ],
+            "line1": "Calle 100 #10-20",
+            "line2": "Apto 402",
+            "city": "Bogota",
+            "state": "Cundinamarca",
+            "country": "CO",
+            "postalCode": "110111",
+            "instructions": "Porteria, apartamento 402.",
+            "isPrimary": true,
+            "isBillingDefault": true
+          }
+        ],
+        "classification": {
+          "tags": [
+            "vip",
+            "retail"
+          ],
+          "customerGroup": "RETAIL"
+        },
+        "preferences": {
+          "invoiceDeliveryMethod": "EMAIL",
+          "receiptDeliveryMethod": "WHATSAPP",
+          "marketingOptIn": false,
+          "allowWhatsAppNotifications": true,
+          "doNotCall": false,
+          "doNotEmail": false,
+          "doNotWhatsApp": false,
+          "preferredContactTimeWindow": {
+            "start": "14:00",
+            "end": "18:00",
+            "timeZone": "America/Bogota"
+          }
+        },
+        "consents": {
+          "privacyAccepted": true,
+          "marketingOptIn": false
+        },
+        "notes": {
+          "internalNote": "Prefers afternoon contact windows."
+        }
+      }
+    ],
+    "options": {
+      "continueOnError": false,
+      "validateOnly": false
+    }
+  },
+  "notes": {
+    "description": "Create a person customer from the POS surface.",
+    "companyIdSource": "derived from verified claims at the Gateway, not from client-supplied request fields",
+    "actorContextSource": "derived from verified JWT, device session, and trusted Gateway headers",
+    "itemCorrelationField": "body.customers[].clientReferenceId",
+    "serverManagedFieldsExcluded": [
+      "customerId",
+      "customerCode",
+      "companyId",
+      "status",
+      "anonymizationStatus",
+      "governance",
+      "lifecycle",
+      "auditSummary"
+    ]
+  }
+}

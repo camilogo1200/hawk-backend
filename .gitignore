@@ -1,0 +1,69 @@
+﻿# IDEs and editors
+hawk/.idea/
+.idea
+.vscode/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Java / JVM
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Build outputs
+build/
+out/
+target/
+.gradle/
+.mvn/timing.properties
+
+# Logs and reports
+logs/
+*.log
+*.out
+*.pid
+*.pid.lock
+*.iml
+coverage/
+reports/
+
+# Test outputs
+surefire-reports/
+failsafe-reports/
+test-output/
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Docker and local infrastructure overrides
+infra/local/.env.local
+infra/local/.env.secrets
+infra/local/.data/
+infra/local/.tmp/
+
+# Dependency directories for auxiliary tooling
+node_modules/
+
+# Misc
+*.swp
+*.swo
