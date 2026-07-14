@@ -4,6 +4,8 @@
 
 This file captures the working expertise and engineering stance to use while building this platform. It exists so future sessions can recover the intended level of architectural and implementation guidance from the repository itself.
 
+> **Per-technology profiles:** detailed, project-bound expertise files (Go, Java/Spring, React, Angular) live in [`ai_expertises/`](ai_expertises/README.md). Load the matching profile before working on code of that stack; this document remains the cross-cutting architect/engineer stance.
+
 This profile combines two roles:
 
 - Software Architect Expert
@@ -366,9 +368,9 @@ Unless explicitly changed, use these defaults while guiding development:
 
 1. Start with Docker Compose as the canonical local environment.
 2. Dockerize all services and all databases.
-3. Prefer RabbitMQ for the current platform messaging backbone.
-4. Use Java plus Spring Boot for service implementation.
-5. Use PostgreSQL per service.
+3. Apache Kafka is the single messaging backbone at launch (v2.1 decision — RabbitMQ deferred; see refined_architecture/cross_cutting_components.md §1.2).
+4. Use Java plus Spring Boot for domain services; Go for platform services (Customer, Notifications, Event Archiver, later sync transport) via `hawk-eda-go`.
+5. Use PostgreSQL per service (RLS for tenancy in Go services); object storage for the raw event archive.
 6. Use Redis only where shared-state correctness or hot-path caching is justified.
 7. Keep domain logic out of the Gateway.
 8. Prefer local service transactions plus Outbox/Inbox over distributed transactions.
@@ -380,13 +382,13 @@ Unless explicitly changed, use these defaults while guiding development:
 
 ## Immediate Application to This Project
 
-When guiding this repository, apply this sequence:
+When guiding this repository, apply the v2.1 roadmap (see `refined_architecture/startup_dependency_roadmap.md`):
 
-1. local platform foundation with Docker Compose
-2. Keycloak and infrastructure configuration
-3. Organization Service
-4. Staff Service
-5. Notifications Service
-6. Device Registry Service
-7. API Gateway
-8. downstream projections and the rest of the platform
+1. local platform foundation with Docker Compose (Kafka KRaft, 7 service DBs, MinIO) + `hawk-eda` starters + Event Archiver (Go)
+2. Keycloak and infrastructure configuration, Gateway
+3. Identity & Platform (Organization, Staff, Device Registry)
+4. Customer service (Go, lite)
+5. Commerce core (catalog, sales with customer attach, cash checkout, inventory-light) in parallel with Finance minimal (BFD with session-gated close, money sessions)
+6. Fulfillment (orders, payments-on-orders, timeline, delivery)
+7. Notifications service (Go)
+8. POS integration, then offline mode + Sync Service (own project)
